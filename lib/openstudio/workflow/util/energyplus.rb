@@ -177,7 +177,7 @@ module OpenStudio
           end
 
           if File.exist? 'eplusout.err'
-            eplus_err = File.read('eplusout.err').force_encoding('ISO-8859-1').encode('utf-8', replace: nil)
+            eplus_err = read_energyplus_text('eplusout.err')
 
             if workflow_json
               begin
@@ -195,7 +195,7 @@ module OpenStudio
           end
 
           if File.exist? 'eplusout.end'
-            f = File.read('eplusout.end').force_encoding('ISO-8859-1').encode('utf-8', replace: nil)
+            f = read_energyplus_text('eplusout.end')
             warnings_count = f[/(\d*).Warning/, 1]
             error_count = f[/(\d*).Severe.Errors/, 1]
             logger.info "EnergyPlus finished with #{warnings_count} warnings and #{error_count} severe errors"
