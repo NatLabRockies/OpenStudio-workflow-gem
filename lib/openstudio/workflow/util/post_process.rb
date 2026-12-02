@@ -9,6 +9,7 @@ module OpenStudio
   module Workflow
     module Util
       require 'openstudio/workflow/util/measure'
+      require 'openstudio/workflow/util/io'
       require 'csv'
 
       # This module serves as a wrapper around various post-processing tasks used to manage outputs
@@ -17,6 +18,8 @@ module OpenStudio
       # @todo (nlong) the output adapter restructure will frack up the extraction method royally
       #
       module PostProcess
+        include OpenStudio::Workflow::Util::IO
+
         # This method loads a sql file into OpenStudio and returns it
         #
         # @param [String] sql_file Absolute path to the sql file to be loaded
@@ -141,9 +144,7 @@ module OpenStudio
           # try to find the energyplus result file
           eplus_html = "#{run_dir}/eplustbl.htm"
           if File.exist? eplus_html
-            # do some encoding on the html if possible
-            html = File.read(eplus_html)
-            html = html.force_encoding('ISO-8859-1').encode('utf-8', replace: nil)
+            html = read_energyplus_text(eplus_html)
             logger.info "Saving EnergyPlus HTML report to #{directory}/reports/eplustbl.html"
             File.open("#{directory}/reports/eplustbl.html", 'w') do |f|
               f << html
